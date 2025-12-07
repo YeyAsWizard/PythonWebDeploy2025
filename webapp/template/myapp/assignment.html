@@ -1,0 +1,43 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+
+{% block myheader %}
+    <h1 style="display: block; font-size: 40px; font-weight: 600; text-align: center; width: 15em; margin-bottom: 1em;">ALook Assignments</h1>
+{% endblock myheader %}
+
+{% block content %}
+{% if user.is_authenticated %}
+<div style="display: flex; flex-direction: column; padding-right: 10em; padding-left: 10em;">
+    {% if user.profile.usertype == "admin" or user.profile.usertype == "manager" %}
+    <a href="{% url 'addassign-page' %}" style=" font-size: 20px; padding: 0.5em; width: 100% ;border: 2px solid black; border-radius: 1em;">Create new assignment +</a>
+    {% endif %}
+        <br>
+        <hr> 
+        {% for data in pd %}
+        {% if data.assignedTo == user.username or user.profile.usertype == "admin" or user.profile.usertype == "manager" %}
+        <br>
+        <a href="{% url 'action-page' data.id %}" style="width: 100%; border: 2px solid; padding: 1em; border-radius: 1em;">
+
+            <h1 style="font-size: 25px; margin-bottom: 0.25rem;">{{ data.title }}</h1>
+            <p style="margin-bottom: 0.5rem; margin-left: 1em;">
+                <p style="font-size: 20px;">Description: {{ data.description}}</p><br>
+                Assigned to: {{ data.assignedTo }}<br>
+                <!-- Due date: {{ data.dueBy }}<br> -->
+                By: {{data.assignedBy}}<br>
+                Contact: {{data.contact}}<br>
+                <br>
+                Completed: {% if data.complete %}✅{% else %}❌{% endif %}
+            </p>
+            <p style="justify-self: end;">view details -></p>
+        </a>
+        <br>
+        <hr>
+        {% endif %}
+        {% endfor %}
+    </div>
+    {% else %}
+    <center>
+        <h1>Please login to view your assignments</h1>
+    </center>
+    {% endif %}
+{% endblock content %}

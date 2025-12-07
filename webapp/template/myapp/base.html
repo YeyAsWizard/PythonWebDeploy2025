@@ -1,0 +1,109 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALook</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <style>
+        body { min-height:100vh; display:flex; flex-direction:column; margin:0; }
+        main { flex:1; }
+        footer.footer { margin-top:auto; width:100%; background:#f8f8f8; padding:0.75rem 1rem; box-shadow: 0 -1px 3px rgba(0,0,0,0.05); }
+        /* hide setup links by default */
+        .setup-link { display:none !important; }
+        /* when body has class show-setup, reveal header setup link(s) */
+        body.show-setup .setup-link { display:flex !important; }
+    </style>
+</head>
+<body>
+    <div>
+        <header>
+            <div class="header">
+                <div class="menuContainer">
+                    <img src="{% static 'myapp/image/logo.jpg' %}" alt="logo image" class="logo" width="150" height="100">
+                    <ul class="menuHeader">
+                        <li><a href="{% url 'home-page' %}"><p>Home</p></a></li>
+                        <li><a href="{% url 'assignment-page' %}">Assignments</a></li>
+                        <li><a href="{% url 'message-page' %}">Messages</a></li>
+                        <li><a href="{% url 'forum-page' %}">Forum</a></li>
+                    </ul>
+                </div>
+                {% if user.is_authenticated %}
+                <div style="display: flex; flex-direction: row;">
+                    <a href="{% url 'profile-page' %}" class="loginHeader_authen"><p>Hello, {{user.username}}<p style="font-size: 12px;">[{{user.profile.usertype}}]</p></p></a>
+
+                    {% if user.profile.usertype == "admin" %}
+                        <!-- admins always see Add User -->
+                        <a href="{% url 'create-user' %}" class="loginHeader"><p>Add User</p></a>
+                    {% else %}
+                        <!-- non-admin logged in: Setup link hidden by default -->
+                        <a href="{% url 'create-admin' %}" class="loginHeader setup-link"><p>Setup</p></a>
+                    {% endif %}
+
+                    <a href="{% url 'logout' %}" class="loginHeader"><p>Logout</p></a>
+                </div>
+                {% else %}
+                    <!-- guest: Setup link hidden by default; will be shown when footer toggle pressed -->
+                    <div style="display:flex; gap:1em; align-items:center;">
+                        <a href="{% url 'create-admin' %}" class="loginHeader setup-link"><p>Setup</p></a>
+                        <a href="{% url 'login' %}" class="loginHeader"><p>Login</p></a>
+                    </div>
+                {% endif %}
+            </div>
+        </header>
+        {% block myheader %}{% endblock myheader %}
+    </div>
+    <main>
+        {% block content %}{% endblock content %}
+    </main>
+    <footer class="footer">
+        <div style="display:flex; align-items:center; gap:1rem;">
+            <p style="margin:0;">Click button to reveal the Setup button (debug)</p>
+            <button id="toggle-setup" type="button" class="btn btn-primary">Reveal Setup</button>
+            <button id="hide-setup" type="button" class="btn btn-secondary" style="display:none;">Hide Setup</button>
+
+            {% if user.is_authenticated %}
+                <span style="margin-left:1em;">Current: {{ user.username }} [{{ user.profile.usertype }}]</span>
+            {% else %}
+                <span style="margin-left:1em;">Not logged in — reveal Setup to access initial setup UI.</span>
+            {% endif %}
+        </div>
+    </footer>
+
+    <script>
+        (function(){
+            const SHOW_KEY = 'setup_visible_v1';
+            const body = document.body;
+
+            function setVisible(val){
+                if(val){
+                    body.classList.add('show-setup');
+                    localStorage.setItem(SHOW_KEY, '1');
+                } else {
+                    body.classList.remove('show-setup');
+                    localStorage.removeItem(SHOW_KEY);
+                }
+                document.getElementById('toggle-setup').style.display = val ? 'none' : '';
+                document.getElementById('hide-setup').style.display = val ? '' : 'none';
+            }
+
+            // initialize from localStorage
+            const isVisible = localStorage.getItem(SHOW_KEY) === '1';
+            setVisible(isVisible);
+
+            document.getElementById('toggle-setup').addEventListener('click', function(){
+                setVisible(true);
+            });
+            document.getElementById('hide-setup').addEventListener('click', function(){
+                setVisible(false);
+            });
+        })();
+    </script>
+</body>
+</html>

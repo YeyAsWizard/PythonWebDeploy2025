@@ -1,0 +1,42 @@
+{% extends 'myapp/base.html' %}
+
+{% block myheader %}
+<h1> Assignment Details </h1>
+{% endblock myheader %}
+
+{% block content %}
+
+    <div class="container">
+        <h3>Title:{{assign.title}}</h3><br>
+        <p>
+            <hr>
+        </p>
+        <p style="font-size: 20px;">Description: {{ data.description}}</p><br>
+                Description: {{assign.description}}<br>
+                Assigned to: {{ data.assignedTo }}<br>
+                <!-- Due date: {{ data.dueBy }}<br> -->
+                By: {{assign.assignedBy}}<br>
+                Contact: {{assign.contact}}<br>
+                <br>
+                Completed: {% if assign.complete %}✅{% else %}❌{% endif %}
+            </p>
+            {% if assign.picture %}
+                <img src="{{assign.picture.url}}" style="margin-left: 2em;" width="auto" height="auto">
+              {% endif %}
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger" name="delete">
+            Delete
+        </button>
+        {% if assign.complete %}
+        <button type="submit" class="btn btn-success" name="notcomplete">
+            Not complete
+        </button>
+        {% else %}
+        <button type="submit" class="btn btn-success" name="complete">
+                Complete
+        </button>
+    {% endif %}
+</form>
+{% endblock content %}

@@ -1,0 +1,38 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+
+{% block myheader %}
+    <center>
+        <h1 style="font-size: 50px;">Welcome to ALook</h1>
+        <h3 style="font-size: 18px; font-weight: 300; margin-bottom: 2em;">CompanyA's assignment management system</h3>
+    </center>
+{% endblock myheader %}
+
+{% block content %}
+    {% if user.is_authenticated %}
+    <center>
+        <h1>Recent Assignments</h1> 
+        <br>
+        <div style="display: flex; flex-direction: row; justify-content: space-around; padding: 2em 0;">
+            {% for data in pd %}
+            {% if data.assignedTo == user.username or user.profile.usertype == "admin" or user.profile.usertype == "manager" %}
+            <div style="border: 2px solid black; border-radius: 1em; background-color: white; padding: 1em;">
+                <h1 style="font-size: 25px; margin: 0.25rem;">{{ data.title }}</h1>
+                <p style="margin: 0.5rem;">
+                    {{ data.description}}<br>
+                    Assigned By: {{ data.assignedTo }}<br>
+                    <!-- Due date: {{ data.dueBy }}<br> -->
+                    Completed: {% if data.complete %}✅{% else %}❌{% endif %}
+                </p>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+        <a href="{% url 'assignment-page' %}" style="font-size: large; color: white; background-color: black; padding: 1em; border-radius: 1em;">Go view assignments -></a>
+    </center>
+    {% else %}
+    <center>
+        <h1>Please login to view your assignments</h1>
+    </center>
+    {% endif %}
+{% endblock content %}

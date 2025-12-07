@@ -1,0 +1,121 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* border: 1px solid black; */
+    font-family: "Roboto", sans-serif;
+    font-weight: 400;
+}
+
+/* globals */
+a{
+    text-decoration: none;
+    color: black;
+}
+
+ul li{
+    text-decoration: none;
+    list-style: none;
+}
+
+/* selectors */
+.title{
+    font-size: 50px;
+}
+
+.logo{
+    display: none;
+}
+
+.header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100vw;
+    min-height: 10vh;
+    margin-bottom: 2rem;
+    box-shadow: 5px 5px 5px lightgray;
+}
+
+.menuContainer{
+    display: flex;
+    flex-direction: row;
+
+}
+.menuHeader{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.menuHeader li{
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: 6.5rem;
+}
+
+.menuHeader li a{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;   
+}
+
+.menuHeader li a:hover{
+    background-color: lightgray;
+    transition: 100ms;
+}
+
+.menuHeader li:nth-child(2){
+    font-size: 16px;
+}
+
+.loginHeader{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 10vh;
+    width: 7rem;
+    font-size: 25px;
+    color: white;
+    background-color: black;
+}
+
+
+.loginHeader:hover{
+    background-color: #2e2e2e;
+    transition: 100ms;
+}
+
+.loginHeader_authen{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 10vh;
+    width: 20rem;
+    font-size: 20px;
+    color: white;
+    background-color: black;
+}
+
+@media screen and (min-width: 650px){
+    .menuHeader li{
+        font-size: large;
+    }
+
+
+    .logo{
+        display: block;
+        align-self: center;
+        width: 75px;
+        height: 75px;
+        margin: 0 1rem;
+        border: 2px solid;
+        border-radius: 100%;
+    }
+
+}
